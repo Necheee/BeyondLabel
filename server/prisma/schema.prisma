@@ -1,0 +1,311 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  MEMBER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+enum ContentType {
+  ARTICLE
+  PRACTICAL_GUIDE
+}
+
+enum ActivityType {
+  SCENARIO
+  DECISION_PRACTICE
+  REFLECTION
+}
+
+enum EffectType {
+  SUPPORTIVE
+  DISMISSIVE
+  HARMFUL
+  INAPPROPRIATE
+  NEUTRAL
+}
+
+enum ConcernType {
+  CONTENT_INACCURACY
+  DIRECTORY_OUTDATED
+  SAFETY_CONCERN
+  TECHNICAL_BUG
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  IN_REVIEW
+  RESOLVED
+  DISMISSED
+}
+
+model User {
+  id               String                 @id @default(uuid())
+  email            String                 @unique
+  passwordHash     String
+  displayName      String?
+  role             Role                   @default(MEMBER)
+  status           UserStatus             @default(ACTIVE)
+  isEmailVerified  Boolean                @default(false)
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+
+  emailTokens      EmailVerificationToken[]
+  passwordTokens   PasswordResetToken[]
+  memberships      UserSpaceMembership[]
+  activityProgress UserActivityProgress[]
+
+  @@map("users")
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("email_verification_tokens")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("password_reset_tokens")
+}
+
+model Space {
+  id          String                 @id @default(uuid())
+  slug        String                 @unique
+  name        String
+  tagline     String
+  description String                 @db.Text
+  orderIndex  Int                    @default(0)
+  isActive    Boolean                @default(true)
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+
+  memberships UserSpaceMembership[]
+  categories  Category[]
+  articles    Article[]
+  activities  Activity[]
+
+  @@map("spaces")
+}
+
+model UserSpaceMembership {
+  id        String   @id @default(uuid())
+  userId    String
+  spaceId   String
+  joinedAt  DateTime @default(now())
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  space     Space    @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, spaceId])
+  @@map("user_space_memberships")
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  spaceId     String
+  name        String
+  slug        String
+  description String?   @db.Text
+  orderIndex  Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  space       Space     @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  articles    Article[]
+
+  @@unique([spaceId, slug])
+  @@map("categories")
+}
+
+model Article {
+  id              String       @id @default(uuid())
+  spaceId         String
+  categoryId      String
+  slug            String       @unique
+  title           String
+  summary         String       @db.Text
+  content         String       @db.MediumText
+  contentType     ContentType  @default(ARTICLE)
+  readTimeMinutes Int          @default(5)
+  isFeatured      Boolean      @default(false)
+  isPublished     Boolean      @default(false)
+  publishedAt     DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  space           Space        @relation(fields: [spaceId], references: [id], onDelete: Restrict)
+  category        Category     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  tags            ArticleTag[]
+
+  @@index([spaceId, isPublished])
+  @@map("articles")
+}
+
+model Tag {
+  id        String       @id @default(uuid())
+  name      String       @unique
+  slug      String       @unique
+  createdAt DateTime     @default(now())
+
+  articles  ArticleTag[]
+
+  @@map("tags")
+}
+
+model ArticleTag {
+  articleId String
+  tagId     String
+
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  tag       Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, tagId])
+  @@map("article_tags")
+}
+
+model Activity {
+  id               String                 @id @default(uuid())
+  spaceId          String
+  slug             String                 @unique
+  title            String
+  description      String                 @db.Text
+  activityType     ActivityType           @default(SCENARIO)
+  estimatedMinutes Int                    @default(10)
+  isPublished      Boolean                @default(false)
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+
+  space            Space                  @relation(fields: [spaceId], references: [id], onDelete: Restrict)
+  questions        ActivityQuestion[]
+  userProgress     UserActivityProgress[]
+
+  @@map("activities")
+}
+
+model ActivityQuestion {
+  id               String           @id @default(uuid())
+  activityId       String
+  prompt           String           @db.Text
+  contextNarrative String?          @db.Text
+  orderIndex       Int              @default(0)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  activity         Activity         @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  options          ActivityOption[]
+
+  @@map("activity_questions")
+}
+
+model ActivityOption {
+  id                  String           @id @default(uuid())
+  questionId          String
+  optionText          String           @db.Text
+  feedbackExplanation String           @db.Text
+  effectType          EffectType       @default(NEUTRAL)
+  orderIndex          Int              @default(0)
+
+  question            ActivityQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@map("activity_options")
+}
+
+model UserActivityProgress {
+  id          String    @id @default(uuid())
+  userId      String
+  activityId  String
+  isCompleted Boolean   @default(false)
+  completedAt DateTime?
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activity    Activity  @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, activityId])
+  @@map("user_activity_progress")
+}
+
+model ResourceCategory {
+  id          String            @id @default(uuid())
+  name        String            @unique
+  slug        String            @unique
+  description String?           @db.Text
+  orderIndex  Int               @default(0)
+
+  resources   SupportResource[]
+
+  @@map("resource_categories")
+}
+
+model SupportResource {
+  id               String           @id @default(uuid())
+  categoryId       String
+  name             String
+  slug             String           @unique
+  description      String           @db.Text
+  countryCode      String           @default("NG")
+  stateRegion      String
+  city             String
+  address          String?
+  phone            String
+  emergencyPhone   String?
+  email            String?
+  websiteUrl       String?
+  operationalHours String?
+  intakeProcedure  String?          @db.Text
+  isConfidential   Boolean          @default(true)
+  isFree           Boolean          @default(true)
+  isVerified       Boolean          @default(false)
+  isActive         Boolean          @default(true)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  category         ResourceCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([countryCode, stateRegion, isActive])
+  @@map("support_resources")
+}
+
+model ConcernReport {
+  id            String       @id @default(uuid())
+  reporterEmail String?
+  concernType   ConcernType  @default(OTHER)
+  targetType    String?
+  targetId      String?
+  description   String       @db.Text
+  status        ReportStatus @default(PENDING)
+  adminNotes    String?      @db.Text
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@map("concern_reports")
+}

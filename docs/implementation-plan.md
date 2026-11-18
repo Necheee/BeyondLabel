@@ -1,0 +1,251 @@
+# Beyond Labels — Implementation Plan & Progress Tracker
+
+**Document Status:** Living Master Tracker (Maintained by AI Agent)  
+**Parent Document:** [vision.md](./vision.md)  
+**Related Documents:** [scope.md](./scope.md) | [architecture.md](./architecture.md) | [database-design.md](./database-design.md)  
+
+---
+
+## 1. Governance & Execution Rules
+
+This document tracks the operational implementation of **Beyond Labels Version 1.0**. It serves as the single source of truth for current development status, completed work, immediate tasks, and upcoming milestones.
+
+### Execution Principles:
+1. **Strict Sequential Progression:** Development proceeds in numerical phase order (Phase 1 through Phase 9). No phase may be started before the prerequisite deliverables of prior phases are completed and verified.
+2. **Phase Completion Criteria (Definition of Done):** A phase is complete only when all tasks are checked off, its code is tested, no console errors or regressions exist, and its status is updated to `COMPLETED` in this document.
+3. **Continuous Maintenance:** The AI agent must update the status checkboxes and tables in this document as tasks are started, completed, or revised.
+4. **No Premature Feature Work:** All work must align strictly with [scope.md](./scope.md). Never introduce out-of-scope or speculative code.
+
+---
+
+## 2. Master Progress Summary
+
+| Phase | Description | Status | Progress | Target Milestone |
+| :--- | :--- | :---: | :---: | :--- |
+| **Phase 0** | Core Planning & Architectural Documentation | **COMPLETED** | 100% | 5 Central Reference Documents |
+| **Phase 1** | Project Foundation & Architecture | **READY TO START** | 0% | Full-stack scaffolding & DB connection |
+| **Phase 2** | Design System & Shared Components | **PENDING** | 0% | Component library & global layout shell |
+| **Phase 3** | Homepage & Core Spaces Structure | **PENDING** | 0% | Public marketing pages & 3 Space landing hubs |
+| **Phase 4** | Educational Content System (CMS) | **PENDING** | 0% | Article reader, filtering & content engine |
+| **Phase 5** | Interactive Learning & Scenarios | **PENDING** | 0% | Scenario runner & explanatory feedback engine |
+| **Phase 6** | Support Resources Directory (Nigeria) | **PENDING** | 0% | Searchable directory & emergency hotline callout |
+| **Phase 7** | Authentication & Space Membership | **PENDING** | 0% | Auth flows, Member Dashboard & multi-space engine |
+| **Phase 8** | Administration & Governance Portal | **PENDING** | 0% | Role-based Admin portal & CRUD controllers |
+| **Phase 9** | Testing, Hardening & Release Readiness | **PENDING** | 0% | Full QA, security audit, WCAG AA & production build |
+
+---
+
+## 3. Detailed Phase Breakdown & Task Checklists
+
+### Phase 0: Core Planning & Documentation
+*Status:* **COMPLETED** (2026-11-18)
+- [x] Create authoritative [vision.md](./vision.md) defining identity, problem, audience, and core concepts.
+- [x] Create authoritative [scope.md](./scope.md) defining V1 inclusion, exclusions, and boundaries.
+- [x] Create authoritative [architecture.md](./architecture.md) detailing frontend, backend, security, and extensibility.
+- [x] Create authoritative [database-design.md](./database-design.md) defining entities, privacy modeling, and Prisma schema.
+- [x] Create living [implementation-plan.md](./implementation-plan.md) with phased task checklists.
+
+---
+
+### Phase 1: Project Foundation & Architecture
+*Status:* **READY TO START**  
+*Prerequisites:* Phase 0 Approved.  
+*Goal:* Establish runnable frontend and backend codebases, database connectivity, and shared developer configuration.
+
+- [ ] **Backend Initialization (`/backend`):**
+  - [ ] Initialize `package.json` with Node.js LTS standards.
+  - [ ] Install core dependencies: `express`, `cors`, `helmet`, `dotenv`, `zod`, `@prisma/client`.
+  - [ ] Install dev dependencies: `prisma`, `nodemon`.
+  - [ ] Initialize Prisma with MySQL datasource in `schema.prisma`.
+  - [ ] Configure environment variables (`.env.example` with `PORT`, `DATABASE_URL`, `JWT_SECRET`).
+  - [ ] Build Express application entrypoint (`src/server.js`) with healthcheck route (`/api/health`).
+  - [ ] Implement centralized error-handling and 404 middleware.
+- [ ] **Frontend Initialization (`/frontend`):**
+  - [ ] Scaffold Vite + React (v18+) application.
+  - [ ] Configure Tailwind CSS with base reset and responsive breakpoints.
+  - [ ] Install utility packages: `lucide-react`, `react-router-dom`.
+  - [ ] Verify frontend build and local dev server execution.
+- [ ] **Verification & Validation:**
+  - [ ] Verify backend connects successfully to MySQL via `npx prisma db push` or migration.
+  - [ ] Verify frontend connects to backend healthcheck endpoint.
+
+---
+
+### Phase 2: Design System & Shared Components
+*Status:* **PENDING**  
+*Prerequisites:* Phase 1 Completed.  
+*Goal:* Establish expressive visual identity, theme tokens for each Space, reusable atomic UI components, and the global navigation shell.
+
+- [ ] **Design Tokens & Theme Setup:**
+  - [ ] Define color palette in `tailwind.config.js` (Warm foundation + Space-specific accents).
+  - [ ] Configure typographic scales with accessible font stacks and line heights.
+  - [ ] Configure spacing and elevation shadow tokens.
+- [ ] **Atomic UI Components (`/src/components/common`):**
+  - [ ] `Button` (Primary, Secondary, Outline, Ghost, Danger; states: hover, focus, disabled, loading).
+  - [ ] `Input` & `Textarea` (Accessible labels, error states, helper text).
+  - [ ] `Card` (Standard, interactive hover, bordered variants).
+  - [ ] `Badge` / `Pill` (Space labels, category indicators, status badges).
+  - [ ] `Modal` / `Dialog` (Accessible backdrop, focus trap, escape key handling).
+  - [ ] `Alert` / `Toast` (Information, Success, Warning, Error variants).
+- [ ] **Global Layout Shell (`/src/components/layout`):**
+  - [ ] Responsive `Navbar` with brand logo, space links, directory link, and auth buttons.
+  - [ ] Accessible `MobileDrawer` for phone viewports.
+  - [ ] Comprehensive `Footer` with mission snippet, safety disclaimer, and reporting trigger.
+  - [ ] Emergency Hotline Quick-Access banner.
+
+---
+
+### Phase 3: Homepage & Core Spaces Structure
+*Status:* **PENDING**  
+*Prerequisites:* Phase 2 Completed.  
+*Goal:* Build public marketing pages and the landing hubs for all three core spaces.
+
+- [ ] **Public Marketing Views (`/src/pages/public`):**
+  - [ ] `HomePage`: Hero section, mission narrative, cards introducing the Three Spaces, featured articles, emergency support pathway.
+  - [ ] `AboutPage`: Full mission statement, core objectives, non-shaming philosophy, safety values.
+  - [ ] `SpaceIntroPages`: Preview overviews explaining what each space offers before joining.
+- [ ] **Space Landing Hubs (`/src/pages/spaces`):**
+  - [ ] `SupportSpaceHome`: Calming theme, reassurance banner, quick links to coping guides and directory.
+  - [ ] `AlliesSpaceHome`: Action-oriented theme, bystander guidance, featured scenario activities.
+  - [ ] `LearningSpaceHome`: Thought-provoking theme, bias exploration modules, reflective exercises.
+- [ ] **Navigation & Routing:**
+  - [ ] Configure React Router for all public and space routes with smooth scroll behavior.
+
+---
+
+### Phase 4: Educational Content System (CMS)
+*Status:* **PENDING**  
+*Prerequisites:* Phase 3 Completed.  
+*Goal:* Implement content data models, API endpoints, and rich reader interfaces for articles and guides.
+
+- [ ] **Database & Migrations:**
+  - [ ] Apply Prisma models for `Category`, `Article`, `Tag`, and `ArticleTag`.
+  - [ ] Create seed script with initial high-quality educational articles across all three spaces.
+- [ ] **Backend Content API:**
+  - [ ] `GET /api/articles` (filtering by space, category, search term, pagination).
+  - [ ] `GET /api/articles/:slug` (retrieve single published article with tags and category).
+  - [ ] `GET /api/categories?spaceId=...` (list categories for a specific space).
+- [ ] **Frontend Content Experience:**
+  - [ ] `ArticleListPage` with category filter tabs and search input.
+  - [ ] `ArticleDetailPage` with reading progress indicator, key takeaways callout, and related articles.
+  - [ ] Practical Action Guide checklist viewer.
+
+---
+
+### Phase 5: Interactive Learning & Scenarios
+*Status:* **PENDING**  
+*Prerequisites:* Phase 4 Completed.  
+*Goal:* Build scenario-based dilemma runner with explanatory feedback and personal reflection modules.
+
+- [ ] **Database & Migrations:**
+  - [ ] Apply Prisma models for `Activity`, `ActivityQuestion`, `ActivityOption`, `UserActivityProgress`.
+  - [ ] Seed initial scenarios (e.g., intervening in workplace harassment, handling family rejection).
+- [ ] **Backend Interactive API:**
+  - [ ] `GET /api/activities` (list activities by space and type).
+  - [ ] `GET /api/activities/:slug` (retrieve activity steps and questions).
+  - [ ] `POST /api/activities/:id/progress` (record private completion status for authenticated members).
+- [ ] **Frontend Interactive Experience:**
+  - [ ] `ScenarioRunner`: Step-by-step dilemma presentation.
+  - [ ] Option selector with immediate expansion of explanatory feedback (why supportive/harmful).
+  - [ ] Reflection prompt input with private local journal capture.
+  - [ ] Completion summary card emphasizing empathy and key learning points.
+
+---
+
+### Phase 6: Support Resources Directory (Nigeria Focus)
+*Status:* **PENDING**  
+*Prerequisites:* Phase 5 Completed.  
+*Goal:* Implement searchable, filterable directory of verified Nigerian support services and emergency hotlines.
+
+- [ ] **Database & Migrations:**
+  - [ ] Apply Prisma models for `ResourceCategory` and `SupportResource`.
+  - [ ] Seed verified Nigerian support organizations (hotlines, mental health, legal aid).
+- [ ] **Backend Directory API:**
+  - [ ] `GET /api/directory/resources` (filtering by category, stateRegion, query, isFree).
+  - [ ] `GET /api/directory/resources/:slug` (detailed organization profile).
+  - [ ] `GET /api/directory/categories` (list service categories).
+- [ ] **Frontend Directory Experience:**
+  - [ ] `DirectoryExplorerPage`: Search bar, location dropdown (Nigerian states), category pills.
+  - [ ] Organization card grid displaying verified badge, phone, location, and confidentiality indicators.
+  - [ ] Organization detail modal/page with complete intake procedures and operating hours.
+  - [ ] Persistent 24/7 crisis hotline banner with one-click dial links.
+
+---
+
+### Phase 7: Authentication & Space Membership
+*Status:* **PENDING**  
+*Prerequisites:* Phase 6 Completed.  
+*Goal:* Implement secure user identity, email verification, member dashboard, and confidential multi-space membership.
+
+- [ ] **Backend Auth & Membership API:**
+  - [ ] User registration endpoint with password hashing (Argon2/Bcrypt) and validation.
+  - [ ] Email verification token generation, dispatch mock/service, and validation endpoint.
+  - [ ] Login endpoint issuing secure HTTP-only JWT cookies.
+  - [ ] `GET /api/me` (retrieve authenticated profile; strictly omit space memberships from public payload).
+  - [ ] `GET /api/me/memberships` (retrieve user's own joined spaces).
+  - [ ] `POST /api/spaces/:slug/join` (join space, idempotent).
+  - [ ] `POST /api/spaces/:slug/leave` (leave space, idempotent).
+  - [ ] Password reset request and confirmation endpoints.
+- [ ] **Frontend Auth & Member UI:**
+  - [ ] `RegisterPage`, `LoginPage`, `VerifyEmailPage`, `ForgotPasswordPage`.
+  - [ ] `MemberDashboard`: Overview of joined spaces, space quick-jump links, completed activities.
+  - [ ] Space Join/Leave toggles with instant optimistic UI updates.
+  - [ ] Strict privacy verification: Member records are private and non-searchable.
+
+---
+
+### Phase 8: Administration & Governance Portal
+*Status:* **PENDING**  
+*Prerequisites:* Phase 7 Completed.  
+*Goal:* Build protected administrative back-office for content authoring, directory management, user governance, and concern reporting.
+
+- [ ] **Backend Admin API & RBAC:**
+  - [ ] Admin authorization middleware (`requireRole('ADMIN')`).
+  - [ ] Content management CRUD endpoints (Articles, Categories).
+  - [ ] Interactive activity management CRUD endpoints.
+  - [ ] Support directory management CRUD endpoints.
+  - [ ] User account management endpoints (list, inspect, suspend, activate).
+  - [ ] Concern report intake (`POST /api/reports`) and admin review (`GET /api/admin/reports`).
+- [ ] **Frontend Admin Portal (`/admin`):**
+  - [ ] Protected admin layout with sidebar navigation.
+  - [ ] Admin overview dashboard with summary statistics.
+  - [ ] Article editor with markdown preview and publishing controls.
+  - [ ] Support resource editor to verify and update listings.
+  - [ ] User management table with account suspension triggers.
+  - [ ] Concern report review inbox.
+
+---
+
+### Phase 9: Testing, Hardening & Release Readiness
+*Status:* **PENDING**  
+*Prerequisites:* Phase 8 Completed.  
+*Goal:* Comprehensive quality assurance, security hardening, accessibility validation, and release readiness.
+
+- [ ] **Automated Testing Suite:**
+  - [ ] Backend integration tests for authentication, membership, and content APIs.
+  - [ ] Frontend component tests for critical user journeys.
+- [ ] **Security Hardening:**
+  - [ ] Rate limiting verification on auth and reporting endpoints.
+  - [ ] OWASP vulnerability checks (SQLi, XSS, CSRF, Secure Headers).
+  - [ ] Verification of Support Space membership privacy (zero leakage across endpoints).
+- [ ] **Accessibility (a11y) Audit:**
+  - [ ] Complete WCAG 2.1 AA audit (color contrast, keyboard focus, screen reader compatibility).
+- [ ] **Cross-Device Responsive QA:**
+  - [ ] Visual verification on mobile (iOS/Android viewports), tablet, and desktop displays.
+- [ ] **Release Preparation:**
+  - [ ] Production build optimization (asset minification, tree-shaking).
+  - [ ] Deployment checklist and environment configuration audit.
+
+---
+
+## 4. Current Work Log
+
+| Date | Action | Performed By | Status |
+| :--- | :--- | :--- | :--- |
+| **2026-11-18** | Created authoritative `vision.md` blueprint | AI Agent | Completed |
+| **2026-11-18** | Established 5-file documentation structure: created `scope.md`, `architecture.md`, `database-design.md`, and `implementation-plan.md` | AI Agent | Completed |
+| **2026-11-18** | Project ready for Phase 1 (Foundation & Architecture) execution upon user confirmation | AI Agent | Standby |
+
+---
+
+*End of Implementation Plan — Beyond Labels Version 1.0*

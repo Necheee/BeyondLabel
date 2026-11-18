@@ -46,6 +46,7 @@ The complete architectural and operational blueprint is documented in the [`docs
 3. 🏗️ **[System Architecture](./docs/architecture.md)** — Frontend/backend structure, REST API contracts, security hardening, and future extensibility.
 4. 🗄️ **[Database Design](./docs/database-design.md)** — Data dictionary, entity-relationship models, privacy design, and authoritative Prisma schema.
 5. 📋 **[Implementation Plan & Tracker](./docs/implementation-plan.md)** — 9-phase sequential roadmap, task checklists, and live development tracker.
+6. 🚀 **[Developer Onboarding & Quick-Start](./docs/onboarding.md)** — Step-by-step local setup, environment configuration, and verification guide.
 
 ---
 

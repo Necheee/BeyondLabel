@@ -52,7 +52,7 @@ This document tracks the operational implementation of **Beyond Labels Version 1
 *Prerequisites:* Phase 0 Approved.  
 *Goal:* Establish runnable frontend and backend codebases, database connectivity, and shared developer configuration.
 
-- [ ] **Backend Initialization (`/backend`):**
+- [ ] **Backend Initialization (`/server`):**
   - [ ] Initialize `package.json` with Node.js LTS standards.
   - [ ] Install core dependencies: `express`, `cors`, `helmet`, `dotenv`, `zod`, `@prisma/client`.
   - [ ] Install dev dependencies: `prisma`, `nodemon`.
@@ -60,7 +60,7 @@ This document tracks the operational implementation of **Beyond Labels Version 1
   - [ ] Configure environment variables (`.env.example` with `PORT`, `DATABASE_URL`, `JWT_SECRET`).
   - [ ] Build Express application entrypoint (`src/server.js`) with healthcheck route (`/api/health`).
   - [ ] Implement centralized error-handling and 404 middleware.
-- [ ] **Frontend Initialization (`/frontend`):**
+- [ ] **Frontend Initialization (`/client`):**
   - [ ] Scaffold Vite + React (v18+) application.
   - [ ] Configure Tailwind CSS with base reset and responsive breakpoints.
   - [ ] Install utility packages: `lucide-react`, `react-router-dom`.

@@ -78,7 +78,7 @@ Beyond Labels is architected as a **headless, decoupled client-server web applic
 
 ### 3.2 Directory Structure
 ```
-frontend/
+client/
 ├── index.html
 ├── package.json
 ├── vite.config.js
@@ -135,7 +135,7 @@ Space themes are applied via Tailwind contextual classes and CSS variables, prov
 
 ### 4.2 Directory Structure
 ```
-backend/
+server/
 ├── package.json
 ├── prisma/
 │   ├── schema.prisma       # Authoritative database model definitions

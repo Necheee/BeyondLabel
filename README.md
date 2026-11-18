@@ -49,11 +49,12 @@ The complete architectural and operational blueprint is documented in the [`docs
 
 ---
 
-## 🛠️ Technology Stack
+## 🛠️ Technology Stack & Structure
 
-- **Frontend:** React (v18+), Vite, Tailwind CSS, Lucide React
-- **Backend:** Node.js (LTS), Express.js, Zod
+- **Frontend (`client/`):** React (v18+), Vite, Tailwind CSS, Lucide React
+- **Backend (`server/`):** Node.js (LTS), Express.js, Zod
 - **Database & ORM:** MySQL 8.0+, Prisma ORM
+- **Documentation (`docs/`):** Authoritative project blueprints and trackers
 - **Authentication:** Token-based session management, secure HTTP-only cookies, Argon2/Bcrypt hashing
 
 ---

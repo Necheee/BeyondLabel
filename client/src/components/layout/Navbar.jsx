@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
-import { Menu, HeartHandshake, Compass, Sparkles, BookOpen, LogIn, ChevronDown } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, HeartHandshake, Compass, Sparkles, BookOpen, LogIn, ChevronDown, Info } from 'lucide-react';
 import Button from '../common/Button';
 import MobileDrawer from './MobileDrawer';
 
 export function Navbar({ onOpenAuthModal }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [spacesDropdown, setSpacesDropdown] = useState(false);
+  const location = useLocation();
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 transition-all">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 transition-all">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           {/* Brand Identity */}
-          <a href="/" className="flex items-center space-x-3 group cursor-pointer">
-            <div className="w-10 h-10 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center font-bold text-lg shadow-sm border border-brand-primary/20 group-hover:scale-105 transition-transform">
+          <Link to="/" className="flex items-center space-x-3 group cursor-pointer">
+            <div className="w-10 h-10 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center font-bold text-lg shadow-xs border border-brand-primary/20 group-hover:scale-105 transition-transform">
               BL
             </div>
             <div>
@@ -24,16 +26,27 @@ export function Navbar({ onOpenAuthModal }) {
                 Support & Education Platform
               </span>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center space-x-1" aria-label="Main Navigation">
-            <a
-              href="/"
-              className="px-3 py-2 rounded-xl text-sm font-medium text-stone-700 hover:text-stone-900 hover:bg-stone-100 transition-colors"
+            <Link
+              to="/"
+              className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+                location.pathname === '/' ? 'text-brand-primary font-semibold bg-brand-50' : 'text-stone-700 hover:text-stone-900 hover:bg-stone-100'
+              }`}
             >
               Home
-            </a>
+            </Link>
+
+            <Link
+              to="/about"
+              className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+                location.pathname === '/about' ? 'text-brand-primary font-semibold bg-brand-50' : 'text-stone-700 hover:text-stone-900 hover:bg-stone-100'
+              }`}
+            >
+              About & Mission
+            </Link>
 
             {/* Spaces Dropdown */}
             <div className="relative">
@@ -41,7 +54,11 @@ export function Navbar({ onOpenAuthModal }) {
                 type="button"
                 onClick={() => setSpacesDropdown(!spacesDropdown)}
                 onBlur={() => setTimeout(() => setSpacesDropdown(false), 200)}
-                className="px-3 py-2 rounded-xl text-sm font-medium text-stone-700 hover:text-stone-900 hover:bg-stone-100 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors inline-flex items-center gap-1 cursor-pointer ${
+                  ['/support', '/allies', '/learning'].includes(location.pathname)
+                    ? 'text-brand-primary font-semibold bg-brand-50'
+                    : 'text-stone-700 hover:text-stone-900 hover:bg-stone-100'
+                }`}
                 aria-expanded={spacesDropdown}
               >
                 <span>The Three Spaces</span>
@@ -50,8 +67,8 @@ export function Navbar({ onOpenAuthModal }) {
 
               {spacesDropdown && (
                 <div className="absolute left-0 mt-2 w-72 bg-white rounded-2xl shadow-elevated border border-stone-200/80 p-2 z-50 animate-slide-down">
-                  <a
-                    href="#support-space"
+                  <Link
+                    to="/support"
                     className="flex items-start gap-3 p-3 rounded-xl hover:bg-support-light transition-colors group cursor-pointer"
                   >
                     <div className="p-2 rounded-lg bg-support-light text-support group-hover:bg-white transition-colors">
@@ -65,10 +82,10 @@ export function Navbar({ onOpenAuthModal }) {
                         Private sanctuary, boundaries & coping tools
                       </p>
                     </div>
-                  </a>
+                  </Link>
 
-                  <a
-                    href="#allies-space"
+                  <Link
+                    to="/allies"
                     className="flex items-start gap-3 p-3 rounded-xl hover:bg-allies-light transition-colors group cursor-pointer"
                   >
                     <div className="p-2 rounded-lg bg-allies-light text-allies group-hover:bg-white transition-colors">
@@ -82,10 +99,10 @@ export function Navbar({ onOpenAuthModal }) {
                         Active listening & intervention scenarios
                       </p>
                     </div>
-                  </a>
+                  </Link>
 
-                  <a
-                    href="#learning-space"
+                  <Link
+                    to="/learning"
                     className="flex items-start gap-3 p-3 rounded-xl hover:bg-learning-light transition-colors group cursor-pointer"
                   >
                     <div className="p-2 rounded-lg bg-learning-light text-learning group-hover:bg-white transition-colors">
@@ -99,18 +116,18 @@ export function Navbar({ onOpenAuthModal }) {
                         Deconstruct stereotypes & biases
                       </p>
                     </div>
-                  </a>
+                  </Link>
                 </div>
               )}
             </div>
 
-            <a
-              href="#directory"
+            <Link
+              to="/support#directory"
               className="px-3 py-2 rounded-xl text-sm font-medium text-stone-700 hover:text-stone-900 hover:bg-stone-100 transition-colors inline-flex items-center gap-1.5"
             >
               <BookOpen className="w-4 h-4 text-stone-500" />
               <span>Support Directory</span>
-            </a>
+            </Link>
           </nav>
 
           {/* Desktop Right CTA */}
@@ -146,7 +163,12 @@ export function Navbar({ onOpenAuthModal }) {
       </header>
 
       {/* Mobile Drawer */}
-      <MobileDrawer isOpen={isMobileOpen} onClose={() => setIsMobileOpen(false)} />
+      <MobileDrawer
+        isOpen={isMobileOpen}
+        onClose={() => setIsMobileOpen(false)}
+        currentPath={location.pathname}
+        onOpenAuthModal={onOpenAuthModal}
+      />
     </>
   );
 }

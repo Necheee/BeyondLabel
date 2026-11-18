@@ -1,5 +1,6 @@
 import React from 'react';
-import { HeartHandshake, Compass, Sparkles, Shield, AlertTriangle, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { HeartHandshake, Compass, Sparkles, Shield, AlertTriangle, ExternalLink, Info } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -8,12 +9,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-primary/20 text-brand-300 flex items-center justify-center font-bold text-lg border border-brand-primary/30">
+            <Link to="/" className="flex items-center space-x-3 group">
+              <div className="w-10 h-10 rounded-xl bg-brand-primary/20 text-brand-300 flex items-center justify-center font-bold text-lg border border-brand-primary/30 group-hover:scale-105 transition-transform">
                 BL
               </div>
-              <span className="text-xl font-bold tracking-tight text-white">Beyond Labels</span>
-            </div>
+              <span className="text-xl font-bold tracking-tight text-white group-hover:text-brand-300 transition-colors">Beyond Labels</span>
+            </Link>
             <p className="text-stone-400 text-xs sm:text-sm leading-relaxed max-w-sm">
               An inclusive educational and support platform designed to address bullying, rejection, discrimination, harmful stereotypes, and social exclusion without shaming.
             </p>
@@ -30,31 +31,40 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
-                <a
-                  href="#support-space"
+                <Link
+                  to="/support"
                   className="hover:text-white transition-colors flex items-center gap-2 text-stone-300"
                 >
                   <HeartHandshake className="w-3.5 h-3.5 text-support" />
                   <span>Support Space</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#allies-space"
+                <Link
+                  to="/allies"
                   className="hover:text-white transition-colors flex items-center gap-2 text-stone-300"
                 >
                   <Compass className="w-3.5 h-3.5 text-allies" />
                   <span>Allies' Space</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#learning-space"
+                <Link
+                  to="/learning"
                   className="hover:text-white transition-colors flex items-center gap-2 text-stone-300"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-learning" />
                   <span>Learning & Change</span>
-                </a>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/about"
+                  className="hover:text-white transition-colors flex items-center gap-2 text-stone-300"
+                >
+                  <Info className="w-3.5 h-3.5 text-stone-400" />
+                  <span>About & Mission</span>
+                </Link>
               </li>
             </ul>
           </div>
@@ -62,28 +72,28 @@ export function Footer() {
           {/* Support Directory */}
           <div>
             <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4">
-              Directory
+              Directory (Nigeria)
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-stone-400">
               <li>
-                <a href="#directory" className="hover:text-white transition-colors">
-                  Nigerian Crisis Lines
-                </a>
+                <Link to="/support#directory" className="hover:text-white transition-colors">
+                  National Emergency (112)
+                </Link>
               </li>
               <li>
-                <a href="#directory" className="hover:text-white transition-colors">
-                  Mental Health Clinics
-                </a>
+                <Link to="/support#directory" className="hover:text-white transition-colors">
+                  Suicide Prevention Lines
+                </Link>
               </li>
               <li>
-                <a href="#directory" className="hover:text-white transition-colors">
+                <Link to="/support#directory" className="hover:text-white transition-colors">
                   Legal Aid & Advocacy
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#directory" className="hover:text-white transition-colors">
-                  GBV Support Centers
-                </a>
+                <Link to="/support#directory" className="hover:text-white transition-colors">
+                  GBV Support & Shelters
+                </Link>
               </li>
             </ul>
           </div>
@@ -95,24 +105,24 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm text-stone-400">
               <li>
-                <a href="#report-concern" className="hover:text-white transition-colors text-amber-300/90 flex items-center gap-1.5">
+                <Link to="/about" className="hover:text-white transition-colors text-amber-300/90 flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5" />
-                  <span>Report a Concern</span>
-                </a>
+                  <span>Safeguarding Standards</span>
+                </Link>
               </li>
               <li>
-                <a href="#privacy" className="hover:text-white transition-colors">
-                  Privacy Policy
-                </a>
+                <Link to="/about" className="hover:text-white transition-colors">
+                  Privacy by Default Policy
+                </Link>
               </li>
               <li>
-                <a href="#terms" className="hover:text-white transition-colors">
-                  Terms of Use
-                </a>
+                <Link to="/about" className="hover:text-white transition-colors">
+                  Non-Shaming Code of Ethics
+                </Link>
               </li>
               <li>
-                <a href="#safeguarding" className="hover:text-white transition-colors">
-                  Safeguarding Protocols
+                <a href="tel:112" className="hover:text-white transition-colors text-red-400 font-semibold">
+                  Emergency: Call 112
                 </a>
               </li>
             </ul>
@@ -123,7 +133,7 @@ export function Footer() {
         <div className="p-4 rounded-xl bg-stone-800/60 border border-stone-800 text-[11px] text-stone-400 leading-relaxed mb-8 flex items-start gap-3">
           <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
           <div>
-            <strong>Disclaimer:</strong> Beyond Labels is an educational and peer-guidance platform, not a healthcare provider or suicide hotline. The resources listed in our directory are provided for informational convenience. If you or someone you know is in imminent danger, please contact local emergency authorities (112 in Nigeria) immediately.
+            <strong>Disclaimer:</strong> Beyond Labels is an educational and peer-guidance platform, not a hospital or emergency hotline. If you or someone you know is in immediate life-threatening danger, please contact local emergency authorities (112 in Nigeria) immediately.
           </div>
         </div>
 

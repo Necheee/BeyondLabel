@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
-import { X, HeartHandshake, Compass, Sparkles, BookOpen, LogIn, UserPlus, PhoneCall } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { X, HeartHandshake, Compass, Sparkles, BookOpen, LogIn, UserPlus, PhoneCall, Info, Home } from 'lucide-react';
 
-export function MobileDrawer({ isOpen, onClose, currentPath = '/' }) {
+export function MobileDrawer({ isOpen, onClose, currentPath = '/', onOpenAuthModal }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen) {
@@ -43,12 +44,12 @@ export function MobileDrawer({ isOpen, onClose, currentPath = '/' }) {
         <div>
           {/* Header */}
           <div className="p-4 border-b border-stone-200 flex items-center justify-between">
-            <div className="flex items-center space-x-2.5">
+            <Link to="/" onClick={onClose} className="flex items-center space-x-2.5">
               <div className="w-8 h-8 rounded-lg bg-brand-primary/10 text-brand-primary flex items-center justify-center font-bold text-base border border-brand-primary/20">
                 BL
               </div>
               <span className="font-bold text-stone-900 text-base">Beyond Labels</span>
-            </div>
+            </Link>
             <button
               onClick={onClose}
               className="p-1.5 rounded-lg text-stone-400 hover:text-stone-600 hover:bg-stone-100 transition-colors"
@@ -60,16 +61,27 @@ export function MobileDrawer({ isOpen, onClose, currentPath = '/' }) {
 
           {/* Navigation Links */}
           <nav className="p-4 space-y-1">
-            <a
-              href="/"
+            <Link
+              to="/"
               onClick={onClose}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-colors ${
                 currentPath === '/' ? 'bg-brand-50 text-brand-900 font-semibold' : 'text-stone-700 hover:bg-stone-100'
               }`}
             >
-              <span className="w-2 h-2 rounded-full bg-brand-primary"></span>
-              <span>Home & Overview</span>
-            </a>
+              <Home className="w-4 h-4 text-brand-primary" />
+              <span>Home Overview</span>
+            </Link>
+
+            <Link
+              to="/about"
+              onClick={onClose}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-colors ${
+                currentPath === '/about' ? 'bg-brand-50 text-brand-900 font-semibold' : 'text-stone-700 hover:bg-stone-100'
+              }`}
+            >
+              <Info className="w-4 h-4 text-stone-500" />
+              <span>About & Mission</span>
+            </Link>
 
             <div className="pt-3 pb-1">
               <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider px-3">
@@ -77,32 +89,38 @@ export function MobileDrawer({ isOpen, onClose, currentPath = '/' }) {
               </span>
             </div>
 
-            <a
-              href="#support-space"
+            <Link
+              to="/support"
               onClick={onClose}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm text-stone-700 hover:bg-support-light hover:text-support-dark transition-colors group"
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-colors group ${
+                currentPath === '/support' ? 'bg-support-light text-support-dark font-semibold' : 'text-stone-700 hover:bg-support-light hover:text-support-dark'
+              }`}
             >
               <HeartHandshake className="w-4 h-4 text-support group-hover:scale-110 transition-transform" />
               <span>Support Space</span>
-            </a>
+            </Link>
 
-            <a
-              href="#allies-space"
+            <Link
+              to="/allies"
               onClick={onClose}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm text-stone-700 hover:bg-allies-light hover:text-allies-dark transition-colors group"
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-colors group ${
+                currentPath === '/allies' ? 'bg-allies-light text-allies-dark font-semibold' : 'text-stone-700 hover:bg-allies-light hover:text-allies-dark'
+              }`}
             >
               <Compass className="w-4 h-4 text-allies group-hover:scale-110 transition-transform" />
               <span>Allies' Space</span>
-            </a>
+            </Link>
 
-            <a
-              href="#learning-space"
+            <Link
+              to="/learning"
               onClick={onClose}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm text-stone-700 hover:bg-learning-light hover:text-learning-dark transition-colors group"
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-colors group ${
+                currentPath === '/learning' ? 'bg-learning-light text-learning-dark font-semibold' : 'text-stone-700 hover:bg-learning-light hover:text-learning-dark'
+              }`}
             >
               <Sparkles className="w-4 h-4 text-learning group-hover:scale-110 transition-transform" />
               <span>Learning & Change</span>
-            </a>
+            </Link>
 
             <div className="pt-3 pb-1">
               <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider px-3">
@@ -110,14 +128,14 @@ export function MobileDrawer({ isOpen, onClose, currentPath = '/' }) {
               </span>
             </div>
 
-            <a
-              href="#directory"
+            <Link
+              to="/support#directory"
               onClick={onClose}
               className="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm text-stone-700 hover:bg-stone-100 transition-colors"
             >
               <BookOpen className="w-4 h-4 text-stone-500" />
               <span>Support Directory (Nigeria)</span>
-            </a>
+            </Link>
 
             <a
               href="tel:112"
@@ -132,15 +150,21 @@ export function MobileDrawer({ isOpen, onClose, currentPath = '/' }) {
         {/* Auth CTA Footer */}
         <div className="p-4 border-t border-stone-200 bg-stone-50/80 space-y-2">
           <button
-            onClick={onClose}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-primary hover:bg-brand-800 text-white shadow-sm transition-colors"
+            onClick={() => {
+              onClose();
+              onOpenAuthModal && onOpenAuthModal('register');
+            }}
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-primary hover:bg-brand-800 text-white shadow-xs transition-colors cursor-pointer"
           >
             <UserPlus className="w-4 h-4" />
-            <span>Create Account</span>
+            <span>Create Free Account</span>
           </button>
           <button
-            onClick={onClose}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-200/60 transition-colors"
+            onClick={() => {
+              onClose();
+              onOpenAuthModal && onOpenAuthModal('login');
+            }}
+            className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-200/60 transition-colors cursor-pointer"
           >
             <LogIn className="w-4 h-4" />
             <span>Sign In</span>

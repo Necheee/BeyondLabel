@@ -100,47 +100,57 @@ This document tracks the operational implementation of **Beyond Labels Version 1
 ---
 
 ### Phase 3: Homepage & Core Spaces Structure
-*Status:* **COMPLETED** (2026-11-18)  
+*Status:* **COMPLETED & REFINED** (2026-11-18)  
 *Prerequisites:* Phase 2 Completed.  
-*Goal:* Build public marketing pages and the landing hubs for all three core spaces.
+*Goal:* Build public marketing pages and the landing hubs for all three core spaces, refined with vibrant, inclusive color schemes, authentic photography, and relatable, young-adult-friendly language (for ages 18+).
 
 - [x] **Public Marketing Views (`/src/pages/public`):**
-  - [x] `HomePage`: Hero section, mission narrative, cards introducing the Three Spaces, scenario preview, emergency support pathway.
-  - [x] `AboutPage`: Full mission statement, 8 core objectives, non-shaming philosophy, target audience breakdown, safeguarding values.
-  - [x] `NotFoundPage`: Accessible 404 error boundary page with return home action.
+  - [x] `HomePage`: Hero section with warm imagery, clear mission narrative, vibrant interactive cards introducing the Three Spaces, relatable scenario preview, Nigerian emergency support pathway.
+  - [x] `AboutPage`: Plain-language mission statement, 8 core objectives without academic jargon, non-shaming philosophy, community photography, safeguarding values.
+  - [x] `NotFoundPage`: Accessible, colorful, friendly 404 error page with quick routes back home or to Support Space.
 - [x] **Space Landing Hubs (`/src/pages/spaces`):**
-  - [x] `SupportSpacePage`: Calming theme, strict privacy reassurance notice, quick links to coping guides and Nigerian directory hotlines.
-  - [x] `AlliesSpacePage`: Action-oriented theme, 4 Ds of safe bystander intervention, interactive decision dilemma runner, listening contrast guide.
-  - [x] `LearningSpacePage`: Thought-provoking theme, deconstructing labels, cognitive bias exploration, private self-inquiry reflection prompt widget.
+  - [x] `SupportSpacePage`: Calming green/teal theme, calming nature & youth photography, strict privacy reassurance notice, practical coping guides (friend circles, setting boundaries, rumors), colorful Nigerian directory hotlines.
+  - [x] `AlliesSpacePage`: Action-oriented sapphire/amber theme, youth teamwork photography, 4 Ds of safe bystander intervention with everyday scripts, switchable interactive scenario quiz with explanatory feedback, empathetic listening contrast guide.
+  - [x] `LearningSpacePage`: Vibrant purple/berry theme, youth collaboration photography, approachable exploration topics ("Why Our Brains Judge Fast", "The Weight of a Nickname"), mythbusters, 100% private in-browser self-reflection journal with prompt selector.
 - [x] **Navigation & Routing:**
   - [x] Configured React Router (`BrowserRouter`, `Routes`, `Route`) with client-side `<Link>` transitions across Navbar, MobileDrawer, and Footer.
   - [x] Added `ScrollToTop` helper ensuring smooth top-scroll on page transitions.
+- [x] **Visual & Language Refinements:**
+  - [x] Enriched Tailwind palette with warm ambers, energetic oranges, fresh teals, and vibrant sapphires for universal inclusivity without rainbow-flag aesthetics.
+  - [x] Eliminated clinical/academic jargon across all user-facing texts to make concepts clear and engaging for 18-year-olds and general adults.
+  - [x] Integrated curated, diverse high-resolution photography across Homepage, About, Support, Allies, and Learning pages.
 - [x] **Verification & Validation:**
   - [x] Verified production build passes with zero compile errors (`npm run build`).
 
 ---
 
 ### Phase 4: Educational Content System (CMS)
-*Status:* **READY TO START**  
+*Status:* **COMPLETED** (2026-11-18)  
 *Prerequisites:* Phase 3 Completed.  
 *Goal:* Implement content data models, API endpoints, and rich reader interfaces for articles and guides.
 
-- [ ] **Database & Migrations:**
-  - [ ] Apply Prisma models for `Category`, `Article`, `Tag`, and `ArticleTag`.
-  - [ ] Create seed script with initial high-quality educational articles across all three spaces.
-- [ ] **Backend Content API:**
-  - [ ] `GET /api/articles` (filtering by space, category, search term, pagination).
-  - [ ] `GET /api/articles/:slug` (retrieve single published article with tags and category).
-  - [ ] `GET /api/categories?spaceId=...` (list categories for a specific space).
-- [ ] **Frontend Content Experience:**
-  - [ ] `ArticleListPage` with category filter tabs and search input.
-  - [ ] `ArticleDetailPage` with reading progress indicator, key takeaways callout, and related articles.
-  - [ ] Practical Action Guide checklist viewer.
+- [x] **Database & Migrations:**
+  - [x] Applied Prisma schema to MySQL (`Category`, `Article`, `Tag`, `ArticleTag`, `Space`).
+  - [x] Created database seed script (`server/prisma/seed.js`) with 3 spaces, 10 categories, 8 tags, and 7 high-quality, practical articles.
+- [x] **Backend Content API:**
+  - [x] `GET /api/articles` (filtering by space, category, tag, search query, pagination, sorting).
+  - [x] `GET /api/articles/featured` (retrieve featured articles for home view).
+  - [x] `GET /api/articles/:slug` (retrieve single published article with tags, category, async view counter, and related articles).
+  - [x] `GET /api/categories` (list categories with active article count, filterable by space).
+  - [x] `GET /api/spaces` and `GET /api/spaces/:slug` (list spaces with category and activity counts).
+- [x] **Frontend Content Experience:**
+  - [x] `ArticleListPage.jsx` (/articles) with live search, space tabs, dynamic category pills, and responsive card grid.
+  - [x] `ArticleDetailPage.jsx` (/articles/:slug) with top scroll progress bar, breadcrumbs, key takeaway box, rich editorial typography, and related guides.
+  - [x] Connected `SupportSpacePage.jsx` to dynamically load articles and categories from the database.
+  - [x] Added "Guides & Advice" links in Navbar and MobileDrawer.
+- [x] **Verification & Validation:**
+  - [x] Verified all API endpoints live via HTTP (`/api/articles`, `/api/articles/:slug`, `/api/categories`, `/api/spaces`).
+  - [x] Verified client production build passes cleanly (`npm run build`).
 
 ---
 
 ### Phase 5: Interactive Learning & Scenarios
-*Status:* **PENDING**  
+*Status:* **READY TO START**  
 *Prerequisites:* Phase 4 Completed.  
 *Goal:* Build scenario-based dilemma runner with explanatory feedback and personal reflection modules.
 

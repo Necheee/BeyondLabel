@@ -85,7 +85,7 @@ export function MobileDrawer({ isOpen, onClose, currentPath = '/', onOpenAuthMod
 
             <div className="pt-3 pb-1">
               <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider px-3">
-                The Three Spaces
+                Explore Spaces
               </span>
             </div>
 
@@ -129,12 +129,23 @@ export function MobileDrawer({ isOpen, onClose, currentPath = '/', onOpenAuthMod
             </div>
 
             <Link
-              to="/support#directory"
+              to="/articles"
+              onClick={onClose}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-colors ${
+                currentPath.startsWith('/articles') ? 'bg-brand-50 text-brand-900 font-semibold' : 'text-stone-700 hover:bg-stone-100'
+              }`}
+            >
+              <BookOpen className="w-4 h-4 text-orange-600" />
+              <span>Guides & Advice Library</span>
+            </Link>
+
+            <Link
+              to="/support#hotlines"
               onClick={onClose}
               className="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm text-stone-700 hover:bg-stone-100 transition-colors"
             >
-              <BookOpen className="w-4 h-4 text-stone-500" />
-              <span>Support Directory (Nigeria)</span>
+              <PhoneCall className="w-4 h-4 text-emerald-600" />
+              <span>Crisis Hotlines (Nigeria)</span>
             </Link>
 
             <a

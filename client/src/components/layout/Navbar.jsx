@@ -61,7 +61,7 @@ export function Navbar({ onOpenAuthModal }) {
                 }`}
                 aria-expanded={spacesDropdown}
               >
-                <span>The Three Spaces</span>
+                <span>Explore Spaces</span>
                 <ChevronDown className="w-4 h-4 text-stone-400" />
               </button>
 
@@ -79,7 +79,7 @@ export function Navbar({ onOpenAuthModal }) {
                         Support Space
                       </div>
                       <p className="text-xs text-stone-500 mt-0.5">
-                        Private sanctuary, boundaries & coping tools
+                        A quiet place for advice, boundaries & peace
                       </p>
                     </div>
                   </Link>
@@ -96,7 +96,7 @@ export function Navbar({ onOpenAuthModal }) {
                         Allies' Space
                       </div>
                       <p className="text-xs text-stone-500 mt-0.5">
-                        Active listening & intervention scenarios
+                        Safe ways to back up friends & speak up
                       </p>
                     </div>
                   </Link>
@@ -113,7 +113,7 @@ export function Navbar({ onOpenAuthModal }) {
                         Learning & Change
                       </div>
                       <p className="text-xs text-stone-500 mt-0.5">
-                        Deconstruct stereotypes & biases
+                        Seeing past quick judgments & stereotypes
                       </p>
                     </div>
                   </Link>
@@ -122,11 +122,22 @@ export function Navbar({ onOpenAuthModal }) {
             </div>
 
             <Link
-              to="/support#directory"
-              className="px-3 py-2 rounded-xl text-sm font-medium text-stone-700 hover:text-stone-900 hover:bg-stone-100 transition-colors inline-flex items-center gap-1.5"
+              to="/articles"
+              className={`px-3 py-2 rounded-xl text-sm font-medium transition-colors inline-flex items-center gap-1.5 ${
+                location.pathname.startsWith('/articles')
+                  ? 'text-brand-primary font-semibold bg-brand-50'
+                  : 'text-stone-700 hover:text-stone-900 hover:bg-stone-100'
+              }`}
             >
               <BookOpen className="w-4 h-4 text-stone-500" />
-              <span>Support Directory</span>
+              <span>Guides & Advice</span>
+            </Link>
+
+            <Link
+              to="/support#hotlines"
+              className="px-3 py-2 rounded-xl text-sm font-medium text-stone-700 hover:text-stone-900 hover:bg-stone-100 transition-colors inline-flex items-center gap-1.5"
+            >
+              <span>Hotlines</span>
             </Link>
           </nav>
 

@@ -16,7 +16,7 @@ export function Footer() {
               <span className="text-xl font-bold tracking-tight text-white group-hover:text-brand-300 transition-colors">Beyond Labels</span>
             </Link>
             <p className="text-stone-400 text-xs sm:text-sm leading-relaxed max-w-sm">
-              An inclusive educational and support platform designed to address bullying, rejection, discrimination, harmful stereotypes, and social exclusion without shaming.
+              A welcoming place for anyone dealing with hurtful labels, judgment, or rejection. We are here to help us treat each other with warmth, understanding, and respect.
             </p>
             <div className="pt-2 flex items-center gap-2 text-xs text-stone-400">
               <Shield className="w-4 h-4 text-emerald-400 flex-shrink-0" />
@@ -24,10 +24,10 @@ export function Footer() {
             </div>
           </div>
 
-          {/* The Three Spaces */}
+          {/* Explore Spaces */}
           <div>
             <h4 className="text-xs font-bold text-white uppercase tracking-wider mb-4">
-              Core Spaces
+              Explore Spaces
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
@@ -140,7 +140,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="pt-6 border-t border-stone-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
           <div>
-            &copy; {new Date().getFullYear()} Beyond Labels. Designed for positive social change.
+            &copy; {new Date().getFullYear()} Beyond Labels. Made with care for everyone.
           </div>
           <div className="flex items-center space-x-4">
             <span className="text-stone-400">Version 1.0 Release Blueprint</span>

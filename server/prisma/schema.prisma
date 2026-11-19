@@ -159,6 +159,7 @@ model Article {
   readTimeMinutes Int          @default(5)
   isFeatured      Boolean      @default(false)
   isPublished     Boolean      @default(false)
+  viewCount       Int          @default(0)
   publishedAt     DateTime?
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt

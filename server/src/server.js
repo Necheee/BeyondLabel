@@ -3,6 +3,9 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { ENV } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import spaceRoutes from './routes/spaceRoutes.js';
+import categoryRoutes from './routes/categoryRoutes.js';
+import articleRoutes from './routes/articleRoutes.js';
 
 const app = express();
 
@@ -45,6 +48,11 @@ app.get('/api', (req, res) => {
     },
   });
 });
+
+// Content & Spaces Routes
+app.use('/api/spaces', spaceRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/articles', articleRoutes);
 
 // Fallback 404 & Centralized Error Handlers
 app.use(notFoundHandler);

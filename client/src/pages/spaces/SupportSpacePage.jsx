@@ -1,273 +1,336 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   HeartHandshake, 
   ShieldCheck, 
   PhoneCall, 
   BookOpen, 
-  Lock, 
   CheckCircle2, 
   ArrowRight, 
-  ExternalLink,
-  ShieldAlert,
-  Search,
-  Bookmark,
-  Share2
+  Bookmark, 
+  Clock 
 } from 'lucide-react';
 import Button from '../../components/common/Button';
-import Card, { CardHeader, CardBody, CardFooter } from '../../components/common/Card';
 import Badge from '../../components/common/Badge';
-import Alert from '../../components/common/Alert';
+import { api } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 
 export default function SupportSpacePage() {
   const { showToast } = useToast();
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCategory, setActiveCategory] = useState('');
+  const [articles, setArticles] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const categories = [
-    { id: 'all', label: 'All Resources' },
-    { id: 'coping', label: 'Coping with Rejection' },
-    { id: 'boundaries', label: 'Boundaries & Self-Advocacy' },
-    { id: 'crisis', label: 'Emergency & Crisis Lines' },
-    { id: 'workplace', label: 'Workplace Bullying' },
-  ];
+  // Load dynamic categories for Support Space
+  useEffect(() => {
+    async function loadCategories() {
+      try {
+        const res = await api.getCategories({ space: 'support' });
+        if (res?.success) {
+          setCategories(res.data);
+        }
+      } catch (err) {
+        console.error('Failed to load support categories', err);
+      }
+    }
+    loadCategories();
+  }, []);
 
-  const sampleArticles = [
-    {
-      id: 1,
-      title: 'Establishing Boundaries When Dealing with Persistent Social Bullying',
-      category: 'boundaries',
-      readTime: '6 min read',
-      summary: 'Practical frameworks for setting clear emotional and verbal boundaries without escalating conflict or self-blaming.',
-      badge: 'Practical Guide',
-    },
-    {
-      id: 2,
-      title: 'Navigating Sudden Social Rejection: Emotional First-Aid and Grounding',
-      category: 'coping',
-      readTime: '5 min read',
-      summary: 'Evidence-based cognitive grounding techniques to steady yourself when faced with ostracization or sudden social exclusion.',
-      badge: 'Coping Protocol',
-    },
-    {
-      id: 3,
-      title: 'Recognizing Workplace Mobbing and Protecting Your Rights and Dignity',
-      category: 'workplace',
-      readTime: '8 min read',
-      summary: 'How to distinguish between standard work disputes and systemic scapegoating, with documentation strategies.',
-      badge: 'Workplace Defense',
-    },
-  ];
-
-  const filteredArticles = activeCategory === 'all' 
-    ? sampleArticles 
-    : sampleArticles.filter(a => a.category === activeCategory);
+  // Load dynamic articles for Support Space
+  useEffect(() => {
+    async function loadArticles() {
+      setLoading(true);
+      try {
+        const params = { space: 'support' };
+        if (activeCategory) {
+          params.category = activeCategory;
+        }
+        const res = await api.getArticles(params);
+        if (res?.success) {
+          setArticles(res.data);
+        }
+      } catch (err) {
+        console.error('Failed to load support articles', err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadArticles();
+  }, [activeCategory]);
 
   return (
     <div className="flex flex-col w-full">
       {/* 1. Space Hero Banner */}
-      <section className="bg-gradient-to-b from-support-light via-emerald-50/40 to-stone-50 border-b border-support-border/60 py-12 md:py-16 px-4">
+      <section className="bg-gradient-to-b from-emerald-100/60 via-teal-50/30 to-white border-b border-emerald-200/80 py-12 md:py-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-support-border text-support-dark text-xs font-semibold mb-4 shadow-xs">
-                <HeartHandshake className="w-4 h-4 text-support" />
-                <span>Support Space • Emotional Sanctuary</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left Header */}
+            <div className="lg:col-span-8">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold mb-4 shadow-xs">
+                <HeartHandshake className="w-4 h-4 text-emerald-600" />
+                <span>Support Space • Your Peaceful Corner</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-stone-900 tracking-tight mb-4">
-                You are not alone. <br className="hidden sm:inline" />
-                This is your safe, private ground.
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4 leading-tight">
+                Take a deep breath. <br className="hidden sm:inline" />
+                You are safe here.
               </h1>
-              <p className="text-base sm:text-lg text-stone-600 leading-relaxed font-normal">
-                A compassionate space offering practical coping strategies, boundary-setting guides, and direct pathways to validated Nigerian support resources.
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal mb-6 max-w-xl">
+                If you are going through a hard time with family, work, friends, or just feeling out of place, we’ve gathered honest advice and real Nigerian contacts to help you find your footing.
               </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  variant="support"
+                  size="md"
+                  className="shadow-colorful-green"
+                  onClick={() => showToast('Welcome to Support Space. Everything you do here is 100% private.', 'success')}
+                >
+                  Join This Space Privately
+                </Button>
+                <a href="#hotlines">
+                  <Button variant="outline" size="md">
+                    Emergency Hotlines
+                  </Button>
+                </a>
+              </div>
             </div>
 
-            {/* Space Membership Action Widget */}
-            <div className="p-6 rounded-2xl bg-white border border-support-border shadow-soft md:w-80 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-stone-400 uppercase tracking-wider">Space Status</span>
-                  <Badge variant="support" dot>Private Member Space</Badge>
+            {/* Right Reassurance Card */}
+            <div className="lg:col-span-4">
+              <div className="rounded-3xl bg-white border-2 border-emerald-200 shadow-soft p-6 sm:p-7">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
+                    A quiet promise
+                  </span>
+                  <Badge variant="support" dot>Confidential</Badge>
                 </div>
-                <h3 className="font-bold text-stone-900 text-sm mb-1">Confidential Sanctuary</h3>
-                <p className="text-xs text-stone-500 mb-4 leading-relaxed">
-                  Join to save articles, track progress, and access customized coping plans. Your membership is completely confidential.
+                <h3 className="font-extrabold text-slate-900 text-base mb-2">
+                  No one sees what you read
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                  No one can see which guides you open or that you visited this page. There are no public profiles, no followers, and no history tracking.
+                </p>
+                <div className="p-3 rounded-xl bg-emerald-50 text-emerald-900 text-xs flex items-center gap-2 font-medium">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                  <span>Everything you read stays with you</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Privacy Guarantee Notice */}
+      <section className="py-4 px-4 bg-emerald-50/60 border-b border-emerald-100">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center gap-3 text-xs sm:text-sm text-emerald-900 font-medium">
+            <ShieldCheck className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+            <span>
+              <strong>Total Privacy:</strong> Nobody will know you visited this space. We do not show your profile to other members or share your reading activity.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Verified Nigerian Hotlines */}
+      <section className="py-14 px-4 bg-white border-b border-slate-200" id="hotlines">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+              <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider block mb-1">
+                Verified Help in Nigeria
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Crisis Hotlines & Free Counselors
+              </h2>
+            </div>
+            <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full self-start sm:self-auto">
+              Toll-Free & Confidential
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Card 1 */}
+            <div className="p-6 rounded-3xl bg-red-50/70 border-2 border-red-200 shadow-soft flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-red-100 text-red-800 uppercase tracking-wider">
+                    Immediate Danger
+                  </span>
+                  <PhoneCall className="w-5 h-5 text-red-600" />
+                </div>
+                <h3 className="font-extrabold text-slate-900 text-lg mb-1">National Emergency (Nigeria)</h3>
+                <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+                  Call for emergency police protection, ambulance, or immediate rescue anywhere in Nigeria.
                 </p>
               </div>
-              <Button
-                variant="support"
-                size="md"
-                className="w-full"
-                onClick={() => showToast('Membership in Support Space is active and private.', 'success')}
-              >
-                Join Support Space (Free)
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Privacy & Dignity Guarantee Notice */}
-      <section className="py-6 px-4 bg-white border-b border-stone-200">
-        <div className="max-w-6xl mx-auto">
-          <div className="p-4 rounded-xl bg-emerald-50/70 border border-support-border flex items-start gap-3 text-xs sm:text-sm text-support-dark">
-            <ShieldCheck className="w-5 h-5 text-support flex-shrink-0 mt-0.5" />
-            <div>
-              <strong className="font-semibold text-support-dark">Strict Privacy by Default:</strong> Your presence in the Support Space will never be disclosed to other members or displayed in public rosters. You are never required to justify your presence or disclose personal circumstances.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Emergency Crisis Direct Callout */}
-      <section className="py-12 px-4 bg-stone-50 border-b border-stone-200" id="directory">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h2 className="text-2xl font-bold text-stone-900">Immediate Support Directory (Nigeria)</h2>
-              <p className="text-xs sm:text-sm text-stone-500">Verified emergency crisis lines and support services available right now.</p>
-            </div>
-            <a
-              href="tel:112"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-xs transition-colors"
-            >
-              <PhoneCall className="w-3.5 h-3.5" />
-              <span>Call 112 (Emergency)</span>
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs hover:border-support transition-colors">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-red-600 uppercase tracking-wider">Emergency 24/7</span>
-                <Badge variant="danger">National</Badge>
-              </div>
-              <h3 className="font-bold text-stone-900 text-base mb-1">National Emergency Helpline</h3>
-              <p className="text-xs text-stone-500 mb-3">Police, ambulance, and rapid crisis intervention across Nigeria.</p>
               <a
                 href="tel:112"
-                className="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:underline"
+                className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-xs transition-colors"
               >
                 <PhoneCall className="w-3.5 h-3.5" />
-                <span>Call 112</span>
+                <span>Call 112 (Toll Free)</span>
               </a>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs hover:border-support transition-colors">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-support uppercase tracking-wider">Mental Health</span>
-                <Badge variant="support">Confidential</Badge>
+            {/* Card 2 */}
+            <div className="p-6 rounded-3xl bg-teal-50/70 border-2 border-teal-200 shadow-soft flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-teal-100 text-teal-800 uppercase tracking-wider">
+                    Emotional Listening
+                  </span>
+                  <HeartHandshake className="w-5 h-5 text-teal-600" />
+                </div>
+                <h3 className="font-extrabold text-slate-900 text-lg mb-1">Nigeria Suicide Prevention Line</h3>
+                <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+                  Confidential support for overwhelming sadness, despair, or suicidal thoughts with trained counselors.
+                </p>
               </div>
-              <h3 className="font-bold text-stone-900 text-base mb-1">Nigeria Suicide Prevention Line</h3>
-              <p className="text-xs text-stone-500 mb-3">Trained empathetic listeners for emotional crisis and suicidal ideation.</p>
               <a
-                href="tel:08062106493"
-                className="inline-flex items-center gap-2 text-sm font-bold text-support hover:underline"
+                href="tel:08062106497"
+                className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-xs transition-colors"
               >
                 <PhoneCall className="w-3.5 h-3.5" />
-                <span>0806 210 6493</span>
+                <span>Call 0806 210 6497</span>
               </a>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs hover:border-support transition-colors">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-allies uppercase tracking-wider">GBV / Abuse</span>
-                <Badge variant="allies">Toll-Free</Badge>
+            {/* Card 3 */}
+            <div className="p-6 rounded-3xl bg-purple-50/70 border-2 border-purple-200 shadow-soft flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-purple-100 text-purple-800 uppercase tracking-wider">
+                    Harassment / Rights
+                  </span>
+                  <ShieldCheck className="w-5 h-5 text-purple-600" />
+                </div>
+                <h3 className="font-extrabold text-slate-900 text-lg mb-1">National Human Rights Commission</h3>
+                <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+                  Report serious physical abuse, extreme harassment, extortion, or exploitation safely.
+                </p>
               </div>
-              <h3 className="font-bold text-stone-900 text-base mb-1">Lagos State DSVA Hotline</h3>
-              <p className="text-xs text-stone-500 mb-3">Free counseling, rescue, and legal aid for domestic and sexual violence.</p>
-              <a
-                href="tel:08000333333"
-                className="inline-flex items-center gap-2 text-sm font-bold text-allies hover:underline"
-              >
-                <PhoneCall className="w-3.5 h-3.5" />
-                <span>08000 333 333</span>
-              </a>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs hover:border-support transition-colors">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-learning uppercase tracking-wider">Human Rights</span>
-                <Badge variant="learning">Federal</Badge>
-              </div>
-              <h3 className="font-bold text-stone-900 text-base mb-1">NAPTIP Anti-Trafficking Line</h3>
-              <p className="text-xs text-stone-500 mb-3">Reporting abuse, exploitation, and illegal trafficking violations.</p>
               <a
                 href="tel:08002255627"
-                className="inline-flex items-center gap-2 text-sm font-bold text-learning hover:underline"
+                className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow-xs transition-colors"
               >
                 <PhoneCall className="w-3.5 h-3.5" />
-                <span>0800 225 5627</span>
+                <span>Call 0800 225 5627</span>
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Curated Articles & Guides */}
+      {/* 4. Practical Guides - Loaded Dynamically from Database */}
       <section className="py-16 px-4 max-w-6xl mx-auto w-full">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h2 className="text-2xl font-bold text-stone-900">Support Articles & Guides</h2>
-            <p className="text-xs sm:text-sm text-stone-500">Non-judgmental, practical guidance for difficult situations.</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Support Guides & Advice</h2>
+            <p className="text-xs sm:text-sm text-slate-500">Short, readable guides from our live library to help you protect your peace.</p>
           </div>
 
-          {/* Category Filter Pills */}
+          {/* Filter Pills */}
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => setActiveCategory('')}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                !activeCategory
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
+              }`}
+            >
+              All Topics
+            </button>
             {categories.map((cat) => (
               <button
                 key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  activeCategory === cat.id
-                    ? 'bg-support text-white shadow-xs'
-                    : 'bg-white text-stone-600 border border-stone-200 hover:bg-stone-50'
+                onClick={() => setActiveCategory(cat.slug)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  activeCategory === cat.slug
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'
                 }`}
               >
-                {cat.label}
+                {cat.name}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Article Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {filteredArticles.map((article) => (
-            <Card key={article.id} hoverable spaceAccent="support" className="flex flex-col justify-between">
-              <CardBody className="p-6 flex flex-col justify-between h-full">
+        {/* Loading Skeletons */}
+        {loading && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="p-6 rounded-3xl bg-white border border-slate-200 animate-pulse space-y-4">
+                <div className="flex justify-between items-center">
+                  <div className="h-5 w-24 bg-slate-200 rounded-full" />
+                  <div className="h-4 w-16 bg-slate-200 rounded-full" />
+                </div>
+                <div className="h-6 w-3/4 bg-slate-200 rounded-lg" />
+                <div className="h-16 w-full bg-slate-100 rounded-lg" />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Dynamic Articles Grid */}
+        {!loading && articles.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {articles.map((article) => (
+              <div
+                key={article.id}
+                className="rounded-3xl bg-white border-2 border-emerald-100 shadow-soft hover:border-emerald-300 transition-all duration-200 p-6 flex flex-col justify-between"
+              >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <Badge variant="support">{article.badge}</Badge>
-                    <span className="text-xs text-stone-400 font-medium">{article.readTime}</span>
+                  <div className="flex items-center justify-between mb-4">
+                    <Badge variant="support">{article.category?.name || 'Support Guide'}</Badge>
+                    <span className="text-xs text-slate-400 font-medium flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>{article.readTimeMinutes} min read</span>
+                    </span>
                   </div>
-                  <h3 className="font-bold text-base text-stone-900 mb-2 leading-snug hover:text-support transition-colors cursor-pointer">
-                    {article.title}
-                  </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed font-normal mb-4">
+                  <Link to={`/articles/${article.slug}`}>
+                    <h3 className="font-bold text-base text-slate-900 mb-3 leading-snug hover:text-emerald-700 transition-colors cursor-pointer">
+                      {article.title}
+                    </h3>
+                  </Link>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal mb-6">
                     {article.summary}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
+
+                <div className="pt-4 flex items-center justify-between border-t border-slate-100">
                   <button
-                    onClick={() => showToast('Article saved to your bookmarks!', 'success')}
-                    className="text-stone-400 hover:text-support p-1.5 rounded-lg hover:bg-stone-50 transition-colors cursor-pointer"
+                    onClick={() => showToast(`Saved "${article.title}" to your bookmarks!`, 'success')}
+                    className="text-slate-400 hover:text-emerald-700 p-2 rounded-lg hover:bg-emerald-50 transition-colors cursor-pointer"
                     title="Bookmark"
                   >
                     <Bookmark className="w-4 h-4" />
                   </button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-support hover:text-support-dark hover:bg-support-light"
-                    rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
-                    onClick={() => showToast(`Opening article: ${article.title}`, 'info')}
-                  >
-                    Read Guide
-                  </Button>
+                  <Link to={`/articles/${article.slug}`}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 font-semibold"
+                      rightIcon={<ArrowRight className="w-3.5 h-3.5" />}
+                    >
+                      Read Guide
+                    </Button>
+                  </Link>
                 </div>
-              </CardBody>
-            </Card>
-          ))}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Link to Full Library */}
+        <div className="text-center mt-12">
+          <Link to="/articles?space=support">
+            <Button variant="outline" size="md" rightIcon={<ArrowRight className="w-4 h-4" />}>
+              Explore All Support Guides in Library
+            </Button>
+          </Link>
         </div>
       </section>
     </div>
